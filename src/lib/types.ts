@@ -36,6 +36,7 @@ export type Theme = {
   tags: string[];
   author: ThemeAuthor;
   addTheme: string;
+  image: string;
   featured?: boolean;
   views: number;
   likes: number;

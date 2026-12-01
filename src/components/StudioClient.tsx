@@ -46,6 +46,7 @@ export function StudioClient() {
   );
   const [category, setCategory] = useState("vibes");
   const [addTheme, setAddTheme] = useState("");
+  const [image, setImage] = useState("");
   const [palette, setPalette] = useState<Palette>(starter);
   const [saved, setSaved] = useState(false);
 
@@ -76,6 +77,7 @@ export function StudioClient() {
       tags: ["custom", category],
       author: { username: user.username, displayName: user.displayName },
       addTheme: addTheme.trim() || "desert",
+      image: image.trim(),
       featured: false,
       views: 0,
       likes: 0,
@@ -93,7 +95,13 @@ export function StudioClient() {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="flex justify-center lg:justify-start">
-        <ThemePreview palette={preview} platform="android" name={name} />
+        <ThemePreview
+          palette={preview}
+          platform="android"
+          name={name}
+          image={image.trim() || undefined}
+          variant="night"
+        />
       </div>
       <div className="space-y-4 rounded-2xl border border-white/8 bg-[#12121a] p-5">
         <div>
@@ -135,6 +143,19 @@ export function StudioClient() {
               </option>
             ))}
           </select>
+        </div>
+        <div>
+          <label htmlFor="wallpaper" className="text-sm text-zinc-300">
+            Wallpaper image URL
+          </label>
+          <input
+            id="wallpaper"
+            type="url"
+            value={image}
+            onChange={(e) => setImage(e.target.value)}
+            placeholder="https://…"
+            className="mt-1 h-12 w-full rounded-xl border border-white/10 bg-[#0a0a0f] px-3 text-[16px] text-white outline-none focus:border-violet-500"
+          />
         </div>
         <div>
           <label htmlFor="addtheme" className="text-sm text-zinc-300">

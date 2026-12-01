@@ -29,7 +29,13 @@ export function ThemeDetail({ theme }: { theme: Theme }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
       <div>
-        <ThemePreview palette={palette} platform={platform} name={theme.name} />
+        <ThemePreview
+          palette={palette}
+          platform={platform}
+          name={theme.name}
+          image={theme.image}
+          variant={variant}
+        />
         <div className="mt-5 flex flex-wrap gap-2">
           {VARIANTS.map((v) => (
             <button

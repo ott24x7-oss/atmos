@@ -45,6 +45,8 @@ export default function Home() {
             palette={hero.variants.night.android}
             platform="android"
             name={hero.name}
+            image={hero.image}
+            variant="night"
           />
         </div>
       </section>

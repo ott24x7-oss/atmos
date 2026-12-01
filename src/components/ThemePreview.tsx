@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { Phone, Send, Video } from "lucide-react";
-import type { Palette, Platform } from "@/lib/types";
+import { overlayFor } from "@/lib/photo";
+import type { Palette, Platform, Variant } from "@/lib/types";
 
 const THREAD = [
   { from: "in" as const, text: "Did you try the new look yet?" },
@@ -13,6 +15,8 @@ type Props = {
   platform: Platform;
   name?: string;
   compact?: boolean;
+  image?: string;
+  variant?: Variant;
 };
 
 export function ThemePreview({
@@ -20,6 +24,8 @@ export function ThemePreview({
   platform,
   name = "Atmos",
   compact = false,
+  image,
+  variant = "night",
 }: Props) {
   if (platform === "desktop") {
     return (
@@ -56,7 +62,14 @@ export function ThemePreview({
               </div>
             ))}
           </aside>
-          <ChatPane palette={p} name={name} compact={compact} wide />
+          <ChatPane
+            palette={p}
+            name={name}
+            compact={compact}
+            wide
+            image={image}
+            variant={variant}
+          />
         </div>
       </div>
     );
@@ -65,11 +78,11 @@ export function ThemePreview({
   return (
     <div
       className={`mx-auto overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.5)] ${
-        compact ? "h-[260px] w-full" : "h-[560px] w-[280px] max-w-full"
+        compact ? "h-[320px] w-full" : "h-[560px] w-[280px] max-w-full"
       }`}
       style={{ background: p.bg }}
     >
-      <ChatPane palette={p} name={name} compact={compact} />
+      <ChatPane palette={p} name={name} compact={compact} image={image} variant={variant} />
     </div>
   );
 }
@@ -79,16 +92,20 @@ function ChatPane({
   name,
   compact,
   wide = false,
+  image,
+  variant,
 }: {
   palette: Palette;
   name: string;
   compact: boolean;
   wide?: boolean;
+  image?: string;
+  variant: Variant;
 }) {
   return (
     <div className="flex h-full min-w-0 flex-1 flex-col">
       <header
-        className="flex items-center gap-2 px-3 py-2.5"
+        className="relative z-10 flex items-center gap-2 px-3 py-2.5"
         style={{ background: p.header, color: p.headerFg }}
       >
         <span
@@ -104,14 +121,30 @@ function ChatPane({
         <Video className="size-4 opacity-80" aria-hidden />
         <Phone className="size-4 opacity-80" aria-hidden />
       </header>
-      <div
-        className="flex flex-1 flex-col justify-end gap-2 overflow-hidden px-3 py-3"
-        style={{ background: p.wallpaper }}
-      >
+      <div className="relative flex flex-1 flex-col justify-end gap-2 overflow-hidden px-3 py-3">
+        {image ? (
+          image.includes("images.unsplash.com") ? (
+            <Image
+              src={image}
+              alt=""
+              fill
+              sizes={wide ? "420px" : "280px"}
+              className="object-cover"
+              priority={!compact}
+            />
+          ) : (
+            // Studio pastes can be any host; skip the optimizer.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          )
+        ) : (
+          <div className="absolute inset-0" style={{ background: p.wallpaper }} />
+        )}
+        <div className="absolute inset-0" style={{ background: overlayFor[variant] }} />
         {THREAD.slice(compact ? 2 : 0).map((m) => (
           <div
             key={m.text}
-            className={`max-w-[86%] rounded-2xl px-3 py-2 text-[12px] leading-relaxed ${
+            className={`relative z-10 max-w-[86%] rounded-2xl px-3 py-2 text-[12px] leading-relaxed ${
               m.from === "out" ? "ml-auto rounded-br-md" : "rounded-bl-md"
             }`}
             style={
@@ -125,7 +158,7 @@ function ChatPane({
         ))}
       </div>
       <div
-        className="flex items-center gap-2 px-3 py-2.5"
+        className="relative z-10 flex items-center gap-2 px-3 py-2.5"
         style={{ background: p.header }}
       >
         <div

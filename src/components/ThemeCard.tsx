@@ -10,12 +10,17 @@ export function ThemeCard({ theme }: { theme: Theme }) {
   return (
     <Link
       href={`/themes/${theme.slug}`}
-      className="group block rounded-2xl border border-white/8 bg-[#12121a] p-3 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+      className="group block overflow-hidden rounded-2xl border border-white/8 bg-[#12121a] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
     >
-      <div className="overflow-hidden rounded-xl">
-        <ThemePreview palette={palette} platform="android" name={theme.name} compact />
-      </div>
-      <div className="mt-3 px-1">
+      <ThemePreview
+        palette={palette}
+        platform="android"
+        name={theme.name}
+        compact
+        image={theme.image}
+        variant="night"
+      />
+      <div className="px-3 py-3">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-heading text-[15px] tracking-tight text-white">{theme.name}</h3>
           <span className="inline-flex items-center gap-1 text-xs text-zinc-400">
@@ -27,7 +32,14 @@ export function ThemeCard({ theme }: { theme: Theme }) {
           {theme.description}
         </p>
         <div className="mt-3 flex items-center justify-between text-xs text-zinc-500">
-          <span className="capitalize">{theme.category}</span>
+          <span className="flex items-center gap-1.5 capitalize">
+            <span
+              className="size-2.5 rounded-full"
+              style={{ background: palette.outgoing }}
+              aria-hidden
+            />
+            {theme.category}
+          </span>
           <span className="inline-flex items-center gap-1">
             <Heart className="size-3" aria-hidden />
             {formatCount(theme.likes)}
